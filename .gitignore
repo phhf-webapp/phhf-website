@@ -1,0 +1,4 @@
+config/db.php
+storage/private_docs/*
+!storage/private_docs/.htaccess
+vendor/
