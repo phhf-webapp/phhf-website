@@ -61,6 +61,8 @@ Then go to GitHub and open a **Pull Request (PR)** so your Team Leader can revie
 ---
 
 ## 4. Team Folders (Work ONLY Inside Your Folder)
+* **Shared Layout (`includes/`):** Contains `header.php` and `footer.php`. **Team A (Website Design)** will write the final HTML/Bootstrap navbar and footer code inside these two files. All other teams must include these same files in their pages so the entire website shares one consistent design.
+
 * **Team A (Website Design):** `modules/home/`
 * **Team B (Foundation Fundraising):** `modules/campaigns/`
 * **Team C (Donations & Individual Fundraisers):** `modules/donations/`
