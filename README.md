@@ -8,6 +8,8 @@ Official repository for the PHHF dynamic website and management system (PHP + My
 1. **XAMPP** (PHP 8.2 or higher)
 2. **Git** (for GitHub)
 3. **VS Code** (recommended code editor)
+4. **MySQL Server** (v9.7.4) *(Optional if you use XAMPP's built-in MySQL/MariaDB)*
+5. **MySQL Workbench** (v26.10.0.1) *(Optional if you prefer phpMyAdmin)*
 
 ---
 
