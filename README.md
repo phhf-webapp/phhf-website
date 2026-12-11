@@ -117,3 +117,34 @@ Then go to GitHub and open a **Pull Request (PR)** so your Team Leader can revie
 * **NEVER** upload or commit `config/db.php` (it is ignored by Git so your password doesn't break other people's laptops).
 * **NEVER** change, rename, or delete columns in `database/schema.sql` on your own. If you need a new column, message the Database Lead (Team G).
 * **NEVER** hardcode `http://localhost/...` in your code—it will break when we deploy to live hosting.
+
+---
+
+## 7. Login & Protecting Admin/Staff Pages
+
+**DO NOT** create your own login page or invent your own `$_SESSION` variables. Use the shared authentication system already built in `config/auth.php`.
+
+* **Test Login URL:** `http://localhost/phhf-website/modules/admin/login.php`
+* **Test Admin Account:** `admin@phhfindia.org` / Password: `password`
+
+### How to Protect Any Admin or Staff Page
+Add these two lines at the very top of your PHP file:
+```php
+require_once __DIR__ . '/../../config/auth.php';
+require_role(['super_admin', 'admin', 'staff']);
+```
+*(If a page is only for logged-in users of any role, use `require_login();` instead.)*
+
+### How to Log Important Admin Actions
+After approving, rejecting, or updating a record, log it in one line:
+```php
+log_audit($pdo, 'approved_beneficiary', 'beneficiary_applications', $applicationId, 'Approved by admin');
+```
+
+---
+
+## 8. File & Image Upload Rules
+
+* **Public Images** (banners, campaigns, gallery, ID photos, ads): Save inside `assets/uploads/`.
+* **Private Documents** (beneficiary proofs, Aadhaar/income docs): Save inside `storage/private_docs/`.
+* **Note:** Both folders are ignored by Git so your local test uploads won't cause merge conflicts for other teammates.
